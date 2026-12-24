@@ -39,6 +39,9 @@ namespace example
      */
     void free_function(int x);
 
+    void free_function_noexcept() noexcept;
+    void free_function_noexcept_if() noexcept(a == b && (c || d));
+
     int namespace_integer;
     static int namespace_static_integer;
     const int namespace_const_integer = 1;

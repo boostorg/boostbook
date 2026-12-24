@@ -266,6 +266,7 @@
 <!ELEMENT function (template?, type, parameter*, %boost.function.semantics;)>
 <!ATTLIST function
     name         CDATA  #REQUIRED
+    cv           CDATA  #IMPLIED
     specifiers   CDATA  #IMPLIED
     %boost.common.attrib;>
 

@@ -15,8 +15,8 @@
 <data-member id="doxygen.example_reference.classexample_1_1example_1aa18fb135936bc5fc37bc778e0c247e48" name="static_integer" specifiers="static"><type>int</type></data-member>
 <data-member id="doxygen.example_reference.classexample_1_1example_1a292e39fe25fd2adec252987fb7f6887d" name="static_const_integer" specifiers="static"><type>const int</type></data-member>
 <method-group name="public member functions">
-<constructor id="doxygen.example_reference.classexample_1_1example_1a19b27b70d9c7459d13f12dff227252a6" cv="= default"><parameter name=""><paramtype><classname>example</classname> const &amp;</paramtype></parameter></constructor>
-<copy-assignment id="doxygen.example_reference.classexample_1_1example_1aabda52a8976f6c3ab509a51929e3a783" cv="= delete"><type><classname>example</classname> &amp;</type><parameter name=""><paramtype><classname>example</classname> const &amp;</paramtype></parameter></copy-assignment>
+<constructor id="doxygen.example_reference.classexample_1_1example_1a19b27b70d9c7459d13f12dff227252a6" cv="= default"><parameter name=""><paramtype>example const &amp;</paramtype></parameter></constructor>
+<copy-assignment id="doxygen.example_reference.classexample_1_1example_1aabda52a8976f6c3ab509a51929e3a783" cv="= delete"><type>example &amp;</type><parameter name=""><paramtype>example const &amp;</paramtype></parameter></copy-assignment>
 <method id="doxygen.example_reference.classexample_1_1example_1ab2bdbdf135a702f660e50c26ca9378da" name="virtual_method" specifiers="virtual"><type>int</type></method>
 <method id="doxygen.example_reference.classexample_1_1example_1a87f3722f5689c3a2e1692d817fe31fb0" name="virtual_abstract_method" cv="= 0" specifiers="virtual"><type>int</type></method>
 <method id="doxygen.example_reference.classexample_1_1example_1af246a7a937361f2df6d8cd2e1f9cc97c" name="virtual_const_method" cv="const" specifiers="virtual"><type>int</type></method>
@@ -91,7 +91,7 @@ int foo2();
     </template><specialization><template-arg>T *</template-arg></specialization><method-group name="public member functions">
 <constructor id="doxygen.example_reference.structexample_1_1specialization__test_3_01T_01_5_01_4_1a39ac19324a989c7fb4210083437e60a0"><description><para>A constructor. </para></description></constructor>
 <destructor id="doxygen.example_reference.structexample_1_1specialization__test_3_01T_01_5_01_4_1a7a18694691d4201521e17196f96c4c91"><description><para>A destructor. </para></description></destructor>
-<copy-assignment id="doxygen.example_reference.structexample_1_1specialization__test_3_01T_01_5_01_4_1a60ba3a94bcb3fd24959565f844509e2a"><type><emphasis>unspecified</emphasis></type><parameter name=""><paramtype>const <classname>specialization_test</classname> &amp;</paramtype></parameter><description><para>An assignment operator. </para></description></copy-assignment>
+<copy-assignment id="doxygen.example_reference.structexample_1_1specialization__test_3_01T_01_5_01_4_1a60ba3a94bcb3fd24959565f844509e2a"><type><emphasis>unspecified</emphasis></type><parameter name=""><paramtype>const specialization_test &amp;</paramtype></parameter><description><para>An assignment operator. </para></description></copy-assignment>
 </method-group>
 </struct-specialization><struct id="doxygen.example_reference.structexample_1_1widget" name="widget"><template>
       <template-type-parameter name="T"/>
@@ -106,6 +106,8 @@ int foo2();
 <function id="doxygen.example_reference.example_8hpp_1a3df0e5dec78e47ca7e53ce82612e1d29" name="free_function"><type>void</type><parameter name="x"><paramtype>int</paramtype><description><para>Parameter description.</para></description></parameter><description><para>
 <programlisting language="c++">void function_code_sample();
 </programlisting> </para></description></function>
+<function id="doxygen.example_reference.example_8hpp_1ae350f89c1f3754161478cc3ea1517566" name="free_function_noexcept" cv="noexcept"><type>void</type></function>
+<function id="doxygen.example_reference.example_8hpp_1a5990f7c7f8328ad59d2d121fadb5ccf9" name="free_function_noexcept_if" cv="noexcept(a==b &amp;&amp;(c||d))"><type>void</type></function>
 <function id="doxygen.example_reference.example_8hpp_1addcdeb7a8901ec383539fabdc69b1ae1" name="namespace_func"><type>int</type><parameter name="i"><paramtype>int</paramtype><description><para>A function parameter </para></description></parameter><parameter name="j"><paramtype>int</paramtype><description><para>Another </para></description></parameter><description><para>
 
 

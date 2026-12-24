@@ -1234,13 +1234,17 @@
     </xsl:if>
   </xsl:template>
 
+  <!-- Compute the cv and specifiers attributes from a Doxygen memberdef
+       element. The memberdef to process is given by $node, which defaults
+       to the current node. -->
   <xsl:template name="function.attributes">
+    <xsl:param name="node" select="."/>
 
     <!-- argsstring = '(arguments) [= delete] [= default] [constexpt]' -->
     <xsl:variable name="extra-qualifiers-a">
-      <xsl:if test="contains(argsstring/text(), '(')">
+      <xsl:if test="contains($node/argsstring/text(), '(')">
         <xsl:call-template name="strip-brackets">
-          <xsl:with-param name="text" select="substring-after(argsstring/text(), '(')" />
+          <xsl:with-param name="text" select="substring-after($node/argsstring/text(), '(')" />
         </xsl:call-template>
       </xsl:if>
     </xsl:variable>
@@ -1259,6 +1263,12 @@
                anything else. -->
     <xsl:variable name="noexcept">
       <xsl:choose>
+        <!-- Doxygen reports a noexcept expression in a separate attribute
+             and leaves it out of the argsstring. -->
+        <xsl:when test="$node/@noexceptexpression">
+          <xsl:value-of select="concat('noexcept(', string($node/@noexceptexpression), ') ')"/>
+        </xsl:when>
+
         <xsl:when test="contains($extra-qualifiers, ' noexcept(')">
           <xsl:call-template name="noexcept-if">
             <xsl:with-param name="condition" select="substring-after($extra-qualifiers, ' noexcept(')" />
@@ -1287,20 +1297,20 @@
     <!-- The 'substring' trick includes the string if the condition is true -->
     <xsl:variable name="cv-qualifiers" select="normalize-space(concat(
         substring('constexpr ', 1, 999 * $constexpr),
-        substring('const ', 1, 999 * (not($constexpr) and @const='yes')),
-        substring('volatile ', 1, 999 * (@volatile='yes' or contains($extra-qualifiers, ' volatile '))),
+        substring('const ', 1, 999 * (not($constexpr) and $node/@const='yes')),
+        substring('volatile ', 1, 999 * ($node/@volatile='yes' or contains($extra-qualifiers, ' volatile '))),
         $noexcept,
         substring('= delete ', 1, 999 * contains($extra-qualifiers, ' =delete ')),
         substring('= default ', 1, 999 * contains($extra-qualifiers, ' =default ')),
-        substring('= 0 ', 1, 999 * (@virt = 'pure-virtual')),
+        substring('= 0 ', 1, 999 * ($node/@virt = 'pure-virtual')),
         ''))" />
 
     <!-- Specifiers -->
     <xsl:variable name="specifiers" select="normalize-space(concat(
-        substring('explicit ', 1, 999 * (@explicit = 'yes')),
+        substring('explicit ', 1, 999 * ($node/@explicit = 'yes')),
         substring('virtual ', 1, 999 * (
-            @virtual='yes' or @virt='virtual' or @virt='pure-virtual')),
-        substring('static ', 1, 999 * (@static = 'yes')),
+            $node/@virtual='yes' or $node/@virt='virtual' or $node/@virt='pure-virtual')),
+        substring('static ', 1, 999 * ($node/@static = 'yes')),
         ''))" />
 
     <xsl:if test="$cv-qualifiers">
@@ -1512,6 +1522,8 @@
                   <xsl:call-template name="normalize-name"/>
                 </xsl:attribute>
 
+                <xsl:call-template name="function.attributes"/>
+
                 <!-- Return type -->
                 <type><xsl:apply-templates select="type"/></type>
 
@@ -1539,6 +1551,9 @@
                       and not($first)"/>
       <xsl:otherwise>
         <signature>
+          <xsl:call-template name="function.attributes">
+            <xsl:with-param name="node" select="$node"/>
+          </xsl:call-template>
           <type>
             <xsl:apply-templates select="$node/type"/>
           </type>

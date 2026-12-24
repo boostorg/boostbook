@@ -1025,9 +1025,14 @@
 <attlist name="function">
 <attdecl>
     name         CDATA  #REQUIRED
+    cv           CDATA  #IMPLIED
     specifiers   CDATA  #IMPLIED
     %boost.common.attrib;</attdecl>
 <attribute name="last-revision"
+           type="#IMPLIED"
+           value="CDATA"
+           default=""/>
+<attribute name="cv"
            type="#IMPLIED"
            value="CDATA"
            default=""/>
