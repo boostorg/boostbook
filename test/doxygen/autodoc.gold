@@ -98,7 +98,10 @@ int foo2();
     </template><description><para>A class template used to exercise class template argument deduction. </para></description><method-group name="public member functions">
 <constructor id="doxygen.example_reference.structexample_1_1widget_1af34174abc76e3f4273d363b58ac5bbc4" specifiers="explicit"><parameter name=""><paramtype>T</paramtype></parameter></constructor>
 </method-group>
-</struct><enum id="doxygen.example_reference.example_8hpp_1a0a8881f7d06080025be5a0f336ceca0d" name="namespace_enum"><enumvalue id="doxygen.example_reference.example_8hpp_1a0a8881f7d06080025be5a0f336ceca0da385e078f4946b3beaafca21a140e53d1" name="enumerator"/></enum>
+</struct><namespace name="nested">
+<function id="doxygen.example_reference.namespaceexample_1_1nested_1a3697761dd9300c4eaaef27eb3676f956" name="nested_function"><type>void</type></function>
+</namespace>
+<enum id="doxygen.example_reference.example_8hpp_1a0a8881f7d06080025be5a0f336ceca0d" name="namespace_enum"><enumvalue id="doxygen.example_reference.example_8hpp_1a0a8881f7d06080025be5a0f336ceca0da385e078f4946b3beaafca21a140e53d1" name="enumerator"/></enum>
 <data-member id="doxygen.example_reference.example_8hpp_1a009e76bb0702b779cbc37aae1bee5884" name="namespace_integer"><type>int</type></data-member>
 <data-member id="doxygen.example_reference.example_8hpp_1af51ac3ecea36f0610717f9e49b492e62" name="namespace_static_integer" specifiers="static"><type>int</type></data-member>
 <data-member id="doxygen.example_reference.example_8hpp_1a072a0f39ed85f7ac668d3c32d3cfb336" name="namespace_const_integer"><type>const int</type></data-member>
@@ -130,6 +133,14 @@ This is a test function. <link linkend="doxygen.example_reference.classexample_1
 <deduction-guide id="doxygen.example_reference.example_8hpp_1a4800b953c786398bc33de2f173c5aff3" name="widget"><type>widget&lt; T &gt;</type><template>
           <template-type-parameter name="T"/>
         </template><parameter name=""><paramtype>T</paramtype></parameter><description><para>Deduction guide for <link linkend="doxygen.example_reference.structexample_1_1widget">widget</link>.</para><para>Allows <computeroutput>widget</computeroutput> to be constructed from a value of type <computeroutput>T</computeroutput>, deducing the template argument from the constructor argument. </para></description></deduction-guide>
+</namespace>
+<namespace name="second">
+<namespace name="first_inner">
+<function id="doxygen.example_reference.namespacesecond_1_1first__inner_1a46f3605221a8b46a312188d1f4c0a7e3" name="inner_function"><type>void</type></function>
+</namespace>
+<namespace name="second_inner">
+<function id="doxygen.example_reference.namespacesecond_1_1second__inner_1ab071dae07744c68ef479c8448dffa53e" name="other_inner_function"><type>void</type></function>
+</namespace>
 </namespace>
 <macro id="doxygen.example_reference.example_8hpp_1a27aeb9b516a16c5ab8016104b8f613d1" name="EXAMPLE" kind="functionlike"><macro-parameter name="m"/><purpose>Documentation for macro example. </purpose></macro>
 </header>

@@ -153,6 +153,11 @@
           </xsl:call-template>
         </xsl:if>
 
+        <!-- The nodes that make up the header synopsis. -->
+        <xsl:variable name="synopsis-nodes" select="namespace|class|struct|union
+                       |function|free-function-group
+                       |overloaded-function|deduction-guide|enum
+                       |typedef"/>
         <xsl:if test="descendant::class|descendant::struct|descendant::union
                      |descendant::function|descendant::free-function-group
                      |descendant::overloaded-function|descendant::deduction-guide
@@ -160,12 +165,13 @@
                      |descendant::typedef">
           <xsl:call-template name="synopsis">
             <xsl:with-param name="text">
-              <xsl:apply-templates mode="synopsis"
-                select="namespace|class|struct|union
-                       |function|free-function-group
-                       |overloaded-function|deduction-guide|enum
-                       |typedef">
+              <xsl:apply-templates mode="synopsis" select="$synopsis-nodes">
                 <xsl:with-param name="indentation" select="0"/>
+                <!-- Identify the first node of the synopsis so that a
+                     namespace that opens it can tell that it is the
+                     first content of the scope. -->
+                <xsl:with-param name="first-node-id"
+                  select="generate-id($synopsis-nodes[1])"/>
               </xsl:apply-templates>
             </xsl:with-param>
           </xsl:call-template>

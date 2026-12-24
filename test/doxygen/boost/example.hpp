@@ -252,6 +252,41 @@ namespace example
      */
     template <typename T>
     widget(T) -> widget<T>;
+
+    /**
+     * A namespace nested after other content, to exercise the
+     * formatting of namespace openers in a header synopsis.
+     */
+    namespace nested
+    {
+        void nested_function();
+    }
+}
+
+/**
+ * A second top-level namespace, to exercise the formatting of a
+ * namespace opener that follows other content in a header synopsis.
+ */
+namespace second
+{
+    /**
+     * A namespace that is the first content of its enclosing
+     * namespace.
+     */
+    namespace first_inner
+    {
+        void inner_function();
+    }
+
+    /**
+     * A namespace that follows another nested namespace, to exercise
+     * the formatting of namespace openers that follow nested
+     * namespaces.
+     */
+    namespace second_inner
+    {
+        void other_inner_function();
+    }
 }
 
 #define EXAMPLE(m) The macro

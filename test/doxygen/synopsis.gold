@@ -1,0 +1,43 @@
+
+
+EXAMPLE(m)
+namespace example {
+  class example;
+
+  template<typename TypeParameter, int NonTypeParameter, 
+           typename TypeParameterWithDefault = int> 
+    struct example_template;
+  template<typename T> struct specialization_test;
+
+  template<typename T> struct specialization_test<T *>;
+
+  template<typename T> struct widget;
+
+  enum namespace_enum { enumerator };
+
+  int namespace_integer;
+  static int namespace_static_integer;
+  const int namespace_const_integer;
+  static const int namespace_static_const_integer;
+  void free_function(int);
+  void free_function_noexcept() noexcept;
+  void free_function_noexcept_if() noexcept(a==b &&(c||d));
+  int namespace_func(int, int);
+  template<typename TypeParameter, int NonTypeParameter> 
+    void namespace_func_template();
+  template<typename T> widget(T) -> widget< T >;
+
+  namespace nested {
+    void nested_function();
+  }
+}
+
+namespace second {
+  namespace first_inner {
+    void inner_function();
+  }
+
+  namespace second_inner {
+    void other_inner_function();
+  }
+}

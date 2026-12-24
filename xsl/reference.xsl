@@ -50,6 +50,13 @@
     <!-- Emit namespaces -->
     <xsl:apply-templates select="namespace" mode="synopsis">
       <xsl:with-param name="indentation" select="$indentation + 2"/>
+      <!-- Nested namespaces are emitted after all other content of the
+           enclosing namespace. Pass the siblings that are emitted before
+           them so that they can tell whether they are the first content
+           of the scope: everything a namespace can contain is part of
+           the synopsis, so any non-namespace sibling is emitted before
+           a nested namespace. -->
+      <xsl:with-param name="scope-siblings" select="*[not(self::namespace)]"/>
     </xsl:apply-templates>
 
     <!-- Close namespace -->
@@ -65,20 +72,39 @@
   <!-- Emit namespace synopsis -->
   <xsl:template match="namespace" mode="synopsis">
     <xsl:param name="indentation" select="0"/>
+    <!-- The generate-id of the first node of the synopsis of the scope
+         containing this namespace, passed by the template that opens
+         the synopsis (the header template, for top-level namespaces). -->
+    <xsl:param name="first-node-id"/>
+    <!-- The siblings of the enclosing namespace that are emitted before
+         nested namespaces, passed by the namespace-synopsis template. -->
+    <xsl:param name="scope-siblings"/>
+
+    <!-- A namespace is the first content of the synopsis of its scope
+         if it opens the synopsis of a header, or if it directly follows
+         the opening line of the namespace that encloses it. -->
+    <xsl:variable name="first-in-scope" select="
+          (parent::header and generate-id(.) = $first-node-id)
+          or (parent::namespace and not($scope-siblings)
+              and not(preceding-sibling::namespace))"/>
 
     <xsl:choose>
-      <xsl:when test="count(ancestor::namespace)=0">
-        <xsl:call-template name="namespace-synopsis">
-          <xsl:with-param name="indentation" select="$indentation"/>
-        </xsl:call-template>
-      </xsl:when>
-      <xsl:otherwise>
+      <!-- Open the synopsis of a header directly. -->
+      <xsl:when test="$first-in-scope and parent::header"/>
+      <!-- Follow the opening line of the enclosing namespace directly. -->
+      <xsl:when test="$first-in-scope">
         <xsl:text>&#10;</xsl:text>
-        <xsl:call-template name="namespace-synopsis">
-          <xsl:with-param name="indentation" select="$indentation"/>
-        </xsl:call-template>
+      </xsl:when>
+      <!-- Follow other content: start on a new line that is separated
+           from the preceding content by a single empty line. -->
+      <xsl:otherwise>
+        <xsl:text>&#10;&#10;</xsl:text>
       </xsl:otherwise>
     </xsl:choose>
+
+    <xsl:call-template name="namespace-synopsis">
+      <xsl:with-param name="indentation" select="$indentation"/>
+    </xsl:call-template>
   </xsl:template>
 
   <!-- Emit namespace reference -->

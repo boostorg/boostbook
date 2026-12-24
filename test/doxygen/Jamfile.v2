@@ -1,5 +1,5 @@
 # Copyright 2009 Daniel James.
-# Copyright 2024 Andrey Semashev
+# Copyright 2024-2026 Andrey Semashev
 # Distributed under the Boost Software License, Version 1.0. (See accompanying
 # file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
@@ -41,7 +41,7 @@ else
     }
 }
 
-make check : autodoc.xml.formatted autodoc.gold.formatted : @compare ;
+make check-xml : autodoc.xml.formatted autodoc.gold.formatted : @compare ;
 
 boostbook standalone
     :
@@ -50,3 +50,31 @@ boostbook standalone
         <xsl:param>boost.root=../../../../..
         <dependency>autodoc
     ;
+
+# Generates the DocBook file for the example and extracts the plain-text
+# header synopsis from it with synopsis.xsl. The extracted synopsis is
+# compared against a golden file, so that the synopsis formatting (in
+# particular, the placement of newlines and empty lines around namespace
+# openers) is verified. The 'compare' action ignores intra-line
+# whitespace differences ('diff -w'), which hides platform-dependent
+# line-ending differences, but does not hide the changes in the
+# structure of the compared text that are caused by misplaced newlines.
+rule extract-synopsis ( target : source : properties * )
+{
+    xsltproc.xslt $(target) : $(source) synopsis.xsl : $(properties) ;
+}
+
+boostbook example-docbook
+    :
+        example.xml
+    :
+        <xsl:param>boost.root=../../../../..
+        <format>docbook
+        <dependency>autodoc
+    ;
+
+make synopsis.txt : example-docbook : extract-synopsis ;
+
+make check-synopsis : synopsis.txt synopsis.gold : @compare ;
+
+alias check : check-xml check-synopsis ;
